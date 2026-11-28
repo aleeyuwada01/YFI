@@ -1,8 +1,0 @@
-{
-  "name": "Yari Future Initiative (YFI)",
-  "description": "A Northern Nigerian youth opportunity platform connecting young people across all 19 Northern states to education, innovation, technology, and entrepreneurship.",
-  "requestFramePermissions": [],
-  "majorCapabilities": [
-    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
-  ]
-}

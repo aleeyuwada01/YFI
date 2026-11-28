@@ -7,10 +7,10 @@ import type {
   SiteSettings,
 } from '../utils/yfiLogic';
 
-export const YFI_LOGO_PATH = '/assets/aistudio/logoooo_22db1933.jpeg';
-export const HERO_IMAGE_PATH = '/src/assets/images/yfi_hero_innovators_1795853410836.jpg';
-export const NETWORK_IMAGE_PATH = '/src/assets/images/yfi_network_hub_1795853408474.jpg';
-export const TECH_WORKSHOP_IMAGE_PATH = '/src/assets/images/yfi_tech_workshop_1795853409514.jpg';
+export const YFI_LOGO_PATH = '/images/yfi-logo.jpeg';
+export const HERO_IMAGE_PATH = '/images/yfi-hero-innovators.jpg';
+export const NETWORK_IMAGE_PATH = '/images/yfi-network-hub.jpg';
+export const TECH_WORKSHOP_IMAGE_PATH = '/images/yfi-tech-workshop.jpg';
 
 export const NORTHERN_STATES = [
   'Adamawa',

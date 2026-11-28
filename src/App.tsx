@@ -98,9 +98,18 @@ import {
 
 const PAGE_EASE = [0.16, 1, 0.3, 1] as const;
 
+function getCurrentRouteSource(): string {
+  if (typeof window === 'undefined') return '#/';
+  const hash = window.location.hash;
+  if (hash && hash !== '#') {
+    return hash;
+  }
+  return `${window.location.pathname}${window.location.search}`;
+}
+
 export default function App() {
   const [route, setRoute] = useState<AppViewRoute>(() =>
-    typeof window !== 'undefined' ? parseAppRoute(window.location.hash) : 'home'
+    parseAppRoute(getCurrentRouteSource())
   );
   const [lang, setLang] = useState<Language>(() => loadLanguage());
   const [members, setMembers] = useState<MemberProfile[]>(() => loadMembers());
@@ -149,10 +158,12 @@ export default function App() {
   const activeMember = members[0] ?? null;
 
   useEffect(() => {
-    const syncRouteFromHash = () => {
-      const hash = window.location.hash;
-      setRoute(parseAppRoute(hash));
-      const sharedOppId = parseSharedOpportunityId(hash);
+    const syncRouteFromLocation = () => {
+      const routeSource = getCurrentRouteSource();
+      setRoute(parseAppRoute(routeSource));
+      const sharedOppId =
+        parseSharedOpportunityId(window.location.hash) ??
+        parseSharedOpportunityId(window.location.search);
       if (sharedOppId) {
         const matched = opportunities.find((o) => o.id === sharedOppId);
         if (matched) {
@@ -160,12 +171,12 @@ export default function App() {
         }
       }
     };
-    syncRouteFromHash();
-    window.addEventListener('hashchange', syncRouteFromHash);
-    window.addEventListener('popstate', syncRouteFromHash);
+    syncRouteFromLocation();
+    window.addEventListener('hashchange', syncRouteFromLocation);
+    window.addEventListener('popstate', syncRouteFromLocation);
     return () => {
-      window.removeEventListener('hashchange', syncRouteFromHash);
-      window.removeEventListener('popstate', syncRouteFromHash);
+      window.removeEventListener('hashchange', syncRouteFromLocation);
+      window.removeEventListener('popstate', syncRouteFromLocation);
     };
   }, [opportunities]);
 
@@ -176,8 +187,9 @@ export default function App() {
     });
     if (typeof window !== 'undefined') {
       const targetHash = getRouteHash(nextRoute);
-      if (window.location.hash !== targetHash) {
-        window.history.pushState(null, '', targetHash);
+      const targetUrl = `/${targetHash}`;
+      if (window.location.pathname !== '/' || window.location.hash !== targetHash) {
+        window.history.pushState(null, '', targetUrl);
       }
       window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
     }
@@ -1011,9 +1023,10 @@ export default function App() {
               setSelectedOpportunity(null);
               if (
                 typeof window !== 'undefined' &&
-                parseSharedOpportunityId(window.location.hash)
+                (parseSharedOpportunityId(window.location.hash) ||
+                  parseSharedOpportunityId(window.location.search))
               ) {
-                window.history.replaceState(null, '', '#/opportunities');
+                window.history.replaceState(null, '', '/#/opportunities');
               }
             }}
             onToggleReminder={handleToggleDeadlineReminder}

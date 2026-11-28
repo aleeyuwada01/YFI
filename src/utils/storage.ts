@@ -1,8 +1,12 @@
 import {
+  HERO_IMAGE_PATH,
   INITIAL_GALLERY,
   INITIAL_NEWS,
   INITIAL_OPPORTUNITIES,
   INITIAL_SITE_SETTINGS,
+  NETWORK_IMAGE_PATH,
+  TECH_WORKSHOP_IMAGE_PATH,
+  YFI_LOGO_PATH,
 } from '../data/yfiData';
 import type {
   GalleryItem,
@@ -100,13 +104,24 @@ export function saveNews(news: NewsItem[]): void {
   }
 }
 
+const LEGACY_IMAGE_PATH_MAP: Record<string, string> = {
+  '/assets/aistudio/logoooo_22db1933.jpeg': YFI_LOGO_PATH,
+  '/src/assets/images/yfi_hero_innovators_1795853410836.jpg': HERO_IMAGE_PATH,
+  '/src/assets/images/yfi_network_hub_1795853408474.jpg': NETWORK_IMAGE_PATH,
+  '/src/assets/images/yfi_tech_workshop_1795853409514.jpg': TECH_WORKSHOP_IMAGE_PATH,
+};
+
 export function loadGallery(): GalleryItem[] {
   if (typeof window === 'undefined') return INITIAL_GALLERY;
   const data = safeParse<GalleryItem[]>(
     window.localStorage.getItem(KEYS.gallery),
     INITIAL_GALLERY
   );
-  return Array.isArray(data) ? data : INITIAL_GALLERY;
+  if (!Array.isArray(data)) return INITIAL_GALLERY;
+  return data.map((item) => ({
+    ...item,
+    imageUrl: LEGACY_IMAGE_PATH_MAP[item.imageUrl] ?? item.imageUrl,
+  }));
 }
 
 export function saveGallery(gallery: GalleryItem[]): void {

@@ -198,7 +198,7 @@ test('CMS validators reject invalid inputs and accept valid news, gallery, and s
       caption: 'Youth engineers demonstrating autonomous irrigation prototypes.',
       location: 'Kaduna',
       date: '2026-11-28',
-      imageUrl: '/src/assets/images/yfi_tech_workshop_1795853409514.jpg',
+      imageUrl: '/images/yfi-tech-workshop.jpg',
     }).valid,
     true
   );
@@ -305,6 +305,12 @@ test('parseAppRoute and getRouteHash resolve all dedicated routes accurately', (
   assert.equal(parseAppRoute('#/admin/news'), 'admin');
   assert.equal(parseAppRoute('#/profile'), 'profile');
   assert.equal(parseAppRoute('#/profile/applications'), 'profile');
+  assert.equal(parseAppRoute('/opportunities'), 'opportunities');
+  assert.equal(parseAppRoute('/admin'), 'admin');
+  assert.equal(parseAppRoute('/states'), 'states');
+  assert.equal(parseAppRoute('/updates'), 'updates');
+  assert.equal(parseAppRoute('/register'), 'register');
+  assert.equal(parseAppRoute('/profile'), 'profile');
 
   assert.equal(getRouteHash('home'), '#/');
   assert.equal(getRouteHash('opportunities'), '#/opportunities');
